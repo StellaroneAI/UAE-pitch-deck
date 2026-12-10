@@ -78,9 +78,9 @@ export const CHAPTER_NARRATION_SCRIPTS: Record<
     kn: 'ದುಬೈ ಮೊದಲ ಹಂತದ ವಿಸ್ತರಣೆಯು ಐಎಫ್‌ಝಡ್‌ಎ ಅಥವಾ ಡಿಟೆಕ್ ಫ್ರೀ ಝೋನ್ ನೋಂದಣಿ, ಯುಎಇ ಪಿಡಿಪಿಎಲ್ ಡೇಟಾ ಭದ್ರತೆ ಮತ್ತು ಶೇ.70ಕ್ಕೂ ಹೆಚ್ಚಿನ ಲಾಭಾಂಶದ ಸೇವಾ ದರಗಳನ್ನು ಒಳಗೊಂಡಿದೆ.',
   },
   'fund-ask': {
-    en: 'We are raising 50 lakh rupees allocated across Dubai expansion, resilient UAE infrastructure, and operational reserves, multiplied by 150,000 dollars in non-dilutive AWS, NVIDIA GPU, and Zoho startup credits.',
-    ta: 'துபாய் விரிவாக்கம், கட்டமைப்பு மற்றும் செயல்பாட்டு இருப்புக்காக 50 லட்சம் ரூபாய் முதலீடு கோருகிறோம். இதனுடன் 1.5 லட்சம் டாலர் மதிப்புள்ள ஏடபிள்யூஎஸ், என்விடியா மற்றும் ஜோஹோ கிரெடிட்கள் செலவை வெகுவாகக் குறைக்கின்றன.',
-    kn: 'ದುಬೈ ವಿಸ್ತರಣೆ, ಮೂಲಸೌಕರ್ಯ ಮತ್ತು ಕಾರ್ಯಾಚರಣೆ ಮೀಸಲಿಗಾಗಿ ನಾವು 50 ಲಕ್ಷ ರೂಪಾಯಿ ಹೂಡಿಕೆಯನ್ನು ಕೇಳುತ್ತಿದ್ದೇವೆ. ಇದಕ್ಕೆ ಪೂರಕವಾಗಿ 1.5 ಲಕ್ಷ ಡಾಲರ್ ಎಡಬ್ಲ್ಯೂಎಸ್, ಎನ್‌ವಿಡಿಯಾ ಮತ್ತು ಜೊಹೊ ಕ್ರೆಡಿಟ್‌ಗಳು ಬೆಂಬಲ ನೀಡುತ್ತವೆ.',
+    en: 'We are raising 1 crore rupees allocated across Dubai expansion, resilient UAE infrastructure, and operational reserves, multiplied by 150,000 dollars in non-dilutive AWS, NVIDIA GPU, and Zoho startup credits.',
+    ta: 'துபாய் விரிவாக்கம், கட்டமைப்பு மற்றும் செயல்பாட்டு இருப்புக்காக 1 கோடி ரூபாய் முதலீடு கோருகிறோம். இதனுடன் 1.5 லட்சம் டாலர் மதிப்புள்ள ஏடபிள்யூஎஸ், என்விடியா மற்றும் ஜோஹோ கிரெடிட்கள் செலவை வெகுவாகக் குறைக்கின்றன.',
+    kn: 'ದುಬೈ ವಿಸ್ತರಣೆ, ಮೂಲಸೌಕರ್ಯ ಮತ್ತು ಕಾರ್ಯಾಚರಣೆ ಮೀಸಲಿಗಾಗಿ ನಾವು 1 ಕೋಟಿ ರೂಪಾಯಿ ಹೂಡಿಕೆಯನ್ನು ಕೇಳುತ್ತಿದ್ದೇವೆ. ಇದಕ್ಕೆ ಪೂರಕವಾಗಿ 1.5 ಲಕ್ಷ ಡಾಲರ್ ಎಡಬ್ಲ್ಯೂಎಸ್, ಎನ್‌ವಿಡಿಯಾ ಮತ್ತು ಜೊಹೊ ಕ್ರೆಡಿಟ್‌ಗಳು ಬೆಂಬಲ ನೀಡುತ್ತವೆ.',
   },
   'terms-legal': {
     en: 'We offer two structured tracks: a seed investor instrument benchmarked to standard iSAFE and YC SAFE terms with 14 to 20 month operational ROI, and a 10 to 20 percent Strategic UAE Partner revenue-share track.',

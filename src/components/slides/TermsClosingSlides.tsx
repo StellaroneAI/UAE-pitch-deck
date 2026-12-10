@@ -11,6 +11,7 @@ import {
   DEAL_TERM_SOURCES,
   INDICATIVE_INVESTOR_BENCHMARKS,
   PARTNER_VS_INVESTOR_ROWS,
+  formatInrLakhs,
 } from '../../data/pitchData';
 import { MEDIA_ASSETS } from '../MediaAssets';
 import { OrgLogoTile } from '../OrgLogos';
@@ -170,7 +171,7 @@ export default function TermsClosingSlides({
             Not Just an Idea — Production-Ready Agentic AI Scaling to Dubai
           </h2>
           <p className="text-base text-slate-300 leading-relaxed max-w-2xl">
-            With V1 OneCode ready to deploy, RAAVAN delivering a 117% Year-1 ROI benchmark, agentix.one live across 4 clients with 50+ qualified leads, a newly signed clinic &amp; medical centre group, and rapid mission-critical delivery proven on the T37 Command PWA—your ₹{askAmountInrLakhs}L partnership accelerates our UAE RCM &amp; cybersecurity footprint.
+            With V1 OneCode ready to deploy, RAAVAN delivering a 117% Year-1 ROI benchmark, agentix.one live across 4 clients with 50+ qualified leads, a newly signed clinic &amp; medical centre group, and rapid mission-critical delivery proven on the T37 Command PWA—your {formatInrLakhs(askAmountInrLakhs)} partnership accelerates our UAE RCM &amp; cybersecurity footprint.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">

@@ -58,7 +58,7 @@ export default function App() {
   const [voiceError, setVoiceError] = useState<string | null>(null);
 
   const [capitalState, setCapitalState] = useState<CapitalAllocationState>({
-    askAmountInrLakhs: 50,
+    askAmountInrLakhs: 100,
     dubaiExpansionPct: 44,
     infrastructurePct: 36,
     operationalReservesPct: 20,
@@ -180,6 +180,46 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [goNext, goPrev]);
 
+  // Horizontal swipe navigates between chapters
+  useEffect(() => {
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    const isScrollable = (el: HTMLElement | null) => {
+      while (el && el !== document.body) {
+        if (el.scrollWidth > el.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) {
+          return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    };
+    const onStart = (e: TouchEvent) => {
+      const t = e.target as HTMLElement | null;
+      tracking =
+        e.touches.length === 1 &&
+        !t?.closest('input, textarea, select, canvas, [data-no-swipe]') &&
+        !isScrollable(t);
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0) goNext();
+      else goPrev();
+    };
+    window.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchend', onEnd, { passive: true });
+    return () => {
+      window.removeEventListener('touchstart', onStart);
+      window.removeEventListener('touchend', onEnd);
+    };
+  }, [goNext, goPrev]);
+
   const handleSectionVoiceClick = useCallback(
     async (e: MouseEvent<HTMLElement>, chapter: ChapterMeta) => {
       const target = e.target as HTMLElement | null;
@@ -234,7 +274,7 @@ export default function App() {
         capitalState.infrastructurePct +
         capitalState.operationalReservesPct,
     );
-    const askFactor = Math.min(1.25, Math.max(0.45, capitalState.askAmountInrLakhs / 75));
+    const askFactor = Math.min(1.25, Math.max(0.45, capitalState.askAmountInrLakhs / 150));
     const dubai = (capitalState.dubaiExpansionPct / sum) * askFactor;
     const infra = (capitalState.infrastructurePct / sum) * askFactor;
     const res = (capitalState.operationalReservesPct / sum) * askFactor;

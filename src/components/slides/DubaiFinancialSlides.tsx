@@ -13,6 +13,7 @@ import {
   FINANCIAL_PROJECTIONS_BASE,
   UAE_COMPLIANCE_PILLARS,
   UAE_SERVICE_PRICING,
+  formatInrLakhs,
 } from '../../data/pitchData';
 import { MEDIA_ASSETS } from '../MediaAssets';
 import { OrgLogoTile } from '../OrgLogos';
@@ -30,7 +31,7 @@ interface DubaiFinancialSlidesProps {
   onUpdateCapital: (updater: (prev: CapitalAllocationState) => CapitalAllocationState) => void;
 }
 
-const INVESTMENT_PRESETS = [25, 50, 75, 100];
+const INVESTMENT_PRESETS = [50, 75, 100, 150];
 
 export default function DubaiFinancialSlides({
   chapterId,
@@ -231,7 +232,7 @@ export default function DubaiFinancialSlides({
     );
   }
 
-  // Chapter 09: Interactive Financial Data Visualization (Centered around ₹50L)
+  // Chapter 09: Interactive Financial Data Visualization (Centered around ₹1 Cr)
   const ask = capitalState.askAmountInrLakhs;
   const weightSum =
     capitalState.dubaiExpansionPct +
@@ -246,10 +247,10 @@ export default function DubaiFinancialSlides({
   const infraAmountL = Number(((ask * infraPct) / 100).toFixed(1));
   const reserveAmountL = Number((ask - dubaiAmountL - infraAmountL).toFixed(1));
 
-  const scaleFactor = 0.65 + (ask / 50) * 0.35;
-  const runwayMonths = Math.round(10 + reserveAmountL / 3.8 + (ask / 50) * 3);
-  const breakEvenMonth = ask >= 75 ? 'Month 7–9' : ask >= 50 ? 'Month 9–11' : 'Month 11–14';
-  const paybackHorizon = ask >= 75 ? '12–16 Months' : ask >= 50 ? '14–20 Months' : '18–24 Months';
+  const scaleFactor = 0.65 + (ask / 100) * 0.35;
+  const runwayMonths = Math.round(10 + reserveAmountL / 3.8 + (ask / 100) * 3);
+  const breakEvenMonth = ask >= 150 ? 'Month 7–9' : ask >= 100 ? 'Month 9–11' : 'Month 11–14';
+  const paybackHorizon = ask >= 150 ? '12–16 Months' : ask >= 100 ? '14–20 Months' : '18–24 Months';
 
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
@@ -276,7 +277,7 @@ export default function DubaiFinancialSlides({
             UAE RCM Services Investment Ask · Interactive Capital &amp; Margin Model
           </div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-white">
-            ₹{ask} Lakhs Seed Ask — Dubai Expansion, Infrastructure &amp; Reserves
+            {formatInrLakhs(ask)} Seed Ask — Dubai Expansion, Infrastructure &amp; Reserves
           </h2>
         </div>
 
@@ -292,7 +293,7 @@ export default function DubaiFinancialSlides({
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              ₹{preset}L{preset === 50 ? ' (Target)' : ''}
+              {formatInrLakhs(preset)}{preset === 100 ? ' (Target)' : ''}
             </button>
           ))}
         </div>
@@ -312,15 +313,15 @@ export default function DubaiFinancialSlides({
 
           <label className="block space-y-1.5 text-xs">
             <div className="flex justify-between text-slate-300">
-              <span>Adjust Seed Investment (Centered at ₹50L)</span>
+              <span>Adjust Seed Investment (Centered at ₹1 Cr)</span>
               <span className="font-mono text-emerald-400 font-semibold tabular-nums">
-                ₹{ask} Lakhs
+                {formatInrLakhs(ask)}
               </span>
             </div>
             <input
               type="range"
-              min={25}
-              max={100}
+              min={50}
+              max={200}
               step={5}
               value={ask}
               onChange={(e) => updateAsk(Number(e.target.value))}
@@ -372,7 +373,7 @@ export default function DubaiFinancialSlides({
               </svg>
               <div className="-mt-[92px] mb-[48px] text-center">
                 <div className="text-lg font-mono font-semibold text-white tabular-nums">
-                  ₹{ask}L
+                  {formatInrLakhs(ask)}
                 </div>
                 <div className="text-[10px] text-slate-400">Total Capital</div>
               </div>
@@ -383,7 +384,7 @@ export default function DubaiFinancialSlides({
                 <div className="flex justify-between mb-1">
                   <span className="font-medium text-emerald-300">1. Dubai Expansion</span>
                   <span className="font-mono text-white tabular-nums">
-                    ₹{dubaiAmountL}L ({dubaiPct}%)
+                    {formatInrLakhs(dubaiAmountL)} ({dubaiPct}%)
                   </span>
                 </div>
                 <input
@@ -404,7 +405,7 @@ export default function DubaiFinancialSlides({
                 <div className="flex justify-between mb-1">
                   <span className="font-medium text-cyan-300">2. Infrastructure</span>
                   <span className="font-mono text-white tabular-nums">
-                    ₹{infraAmountL}L ({infraPct}%)
+                    {formatInrLakhs(infraAmountL)} ({infraPct}%)
                   </span>
                 </div>
                 <input
@@ -425,7 +426,7 @@ export default function DubaiFinancialSlides({
                 <div className="flex justify-between mb-1">
                   <span className="font-medium text-amber-300">3. Operational Reserves</span>
                   <span className="font-mono text-white tabular-nums">
-                    ₹{reserveAmountL}L ({reservePct}%)
+                    {formatInrLakhs(reserveAmountL)} ({reservePct}%)
                   </span>
                 </div>
                 <input
@@ -484,7 +485,7 @@ export default function DubaiFinancialSlides({
                 36-Month UAE RCM Revenue &amp; Margin Forecast (₹ Lakhs)
               </span>
               <span className="text-[11px] font-mono text-emerald-300">
-                Scaled to ₹{ask}L
+                Scaled to {formatInrLakhs(ask)}
               </span>
             </div>
             <div className="overflow-x-auto">
@@ -501,7 +502,7 @@ export default function DubaiFinancialSlides({
                 <tbody className="divide-y divide-white/8 font-mono tabular-nums">
                   {FINANCIAL_PROJECTIONS_BASE.map((row) => {
                     const rev = Math.round(row.revenueInrL * scaleFactor);
-                    const opCost = Math.round(row.opCostInrL * (0.78 + (ask / 50) * 0.22));
+                    const opCost = Math.round(row.opCostInrL * (0.78 + (ask / 100) * 0.22));
                     const ebitda = rev - opCost;
                     const ebitdaMargin = rev > 0 ? Math.round((ebitda / rev) * 100) : 0;
                     const clinics = Math.round(row.uaeClinics * scaleFactor);
