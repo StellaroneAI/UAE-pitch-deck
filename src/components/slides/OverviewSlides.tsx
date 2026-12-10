@@ -20,6 +20,7 @@ import {
   ProductItem,
   SUPERINTELLIGENT_AGENTS,
   TRACTION_SNAPSHOT,
+  formatInrLakhs,
 } from '../../data/pitchData';
 import {
   AgentCharacterAvatar,
@@ -135,7 +136,7 @@ export default function OverviewSlides({
                 onClick={() => onJumpChapter('fund-ask')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/15 bg-[#0D1520] text-slate-100 font-medium text-sm hover:border-emerald-400/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                ₹{askAmountInrLakhs}L UAE Expansion Ask
+                {formatInrLakhs(askAmountInrLakhs)} UAE Expansion Ask
               </button>
             </div>
           </div>
@@ -176,9 +177,9 @@ export default function OverviewSlides({
               <div className="rounded-xl border border-white/10 bg-[#0D1520]/90 p-4">
                 <div className="text-xs text-slate-400">UAE RCM Seed Ask</div>
                 <div className="mt-1.5 text-2xl font-mono font-semibold text-cyan-400 tabular-nums">
-                  ₹{askAmountInrLakhs}L
+                  {formatInrLakhs(askAmountInrLakhs)}
                 </div>
-                <div className="mt-0.5 text-xs text-slate-400">~AED 220K · ~USD 60K</div>
+                <div className="mt-0.5 text-xs text-slate-400">~AED {Math.round(askAmountInrLakhs * 4.38)}K · ~USD {Math.round(askAmountInrLakhs * 1.19)}K</div>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-[#0D1520]/90 p-4">
@@ -845,7 +846,7 @@ export default function OverviewSlides({
 
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-cyan-500/25 bg-[#06090F]/85 px-3 py-2 text-xs text-cyan-200">
               <div>
-                <span className="font-semibold text-white">₹50L Dubai Fund Scope: </span>
+                <span className="font-semibold text-white">₹1 Cr Dubai Fund Scope: </span>
                 {activeProduct.fundAlignmentNote}
               </div>
               {activeProduct.id === 't37-command' ? (

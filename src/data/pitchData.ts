@@ -120,9 +120,9 @@ export const CHAPTERS: ChapterMeta[] = [
     id: 'fund-ask',
     index: '09',
     navGroup: 'Financials',
-    shortLabel: '₹50L Ask & Margins',
+    shortLabel: '₹1 Cr Ask & Margins',
     title: 'UAE RCM Services Investment Ask & Allocation Model',
-    subtitle: 'Interactive capital simulator centered at ₹50L across Dubai Expansion, Infrastructure & Reserves',
+    subtitle: 'Interactive capital simulator centered at ₹1 Cr across Dubai Expansion, Infrastructure & Reserves',
     sceneMode: 'capital',
     cameraPreset: { pos: [0, 3.6, 8.8], target: [0, 0.6, 0] },
   },
@@ -455,7 +455,7 @@ export const PRODUCTS_DATA: ProductItem[] = [
       'PDF 20-FTE Benchmark ($30K/FTE = $600K baseline): 40% effort automated ($240K saved) + $150K denial recovery/yr vs $180K Y1 ($120K renewal) = 117% Y1 ROI · 5.5 mo payback · $750K 3-yr net gain (179% ROI)',
     audienceAndRegion: 'US & UAE hospitals, specialty physician groups, clinic chains & RCM BPOs',
     etaLaunch: 'Q2 2026 UAE Commercial Rollout',
-    fundAlignmentNote: 'Core Anchor of the ₹50L UAE RCM Expansion Fund.',
+    fundAlignmentNote: 'Core Anchor of the ₹1 Cr UAE RCM Expansion Fund.',
   },
   {
     id: 'onecode',
@@ -479,7 +479,7 @@ export const PRODUCTS_DATA: ProductItem[] = [
     audienceAndRegion: 'Hospitals, specialty physician groups, medical billing companies & RCM BPOs (UAE & US)',
     etaLaunch: 'V1 Ready to Deploy (Bundled with RAAVAN UAE)',
     fundAlignmentNote:
-      'Deployed alongside RAAVAN inside the ₹50L Dubai AI & RCM fund (while PALAI remains ring-fenced separately).',
+      'Deployed alongside RAAVAN inside the ₹1 Cr Dubai AI & RCM fund (while PALAI remains ring-fenced separately).',
   },
   {
     id: 'agentix-one',
@@ -608,7 +608,7 @@ export const PRODUCTS_DATA: ProductItem[] = [
     roiSummary: 'B2B institutional & B2C annual licensing',
     audienceAndRegion: 'Schools, colleges, universities, coaching institutes & counseling cells',
     etaLaunch: '[ETA To Be Confirmed]',
-    fundAlignmentNote: 'Shared behavioral engine; separate from ₹50L UAE RCM budget.',
+    fundAlignmentNote: 'Shared behavioral engine; separate from ₹1 Cr UAE RCM budget.',
   },
   {
     id: 'ones',
@@ -629,7 +629,7 @@ export const PRODUCTS_DATA: ProductItem[] = [
     roiSummary: 'Privacy-first freemium & couple subscription model',
     audienceAndRegion: 'Adults & couples seeking evidence-based relationship literacy',
     etaLaunch: '[ETA To Be Confirmed]',
-    fundAlignmentNote: 'Separate consumer wellness track; outside ₹50L UAE RCM scope.',
+    fundAlignmentNote: 'Separate consumer wellness track; outside ₹1 Cr UAE RCM scope.',
   },
   {
     id: 'palai',
@@ -651,7 +651,7 @@ export const PRODUCTS_DATA: ProductItem[] = [
     audienceAndRegion: 'Preventive wellness seekers, chronic rehab guests · India & GCC Inbound',
     etaLaunch: 'Govt Talks Active · Phased Sanctuary Rollout',
     fundAlignmentNote:
-      'Kept strictly separate from the ₹50L Dubai RCM AI fund; positioned for cross-referred UAE medical tourism.',
+      'Kept strictly separate from the ₹1 Cr Dubai RCM AI fund; positioned for cross-referred UAE medical tourism.',
   },
 ];
 
@@ -838,10 +838,16 @@ export const FINANCIAL_PROJECTIONS_BASE = [
   },
 ];
 
+export const formatInrLakhs = (lakhs: number): string => {
+  if (lakhs < 100) return `₹${lakhs}L`;
+  const cr = Number((lakhs / 100).toFixed(2));
+  return `₹${cr} Cr`;
+};
+
 export const PARTNER_VS_INVESTOR_ROWS = [
   {
     dimension: 'Primary Capital / Contribution',
-    investor: 'Financial Capital (₹25L–₹100L, centered at ₹50L Seed)',
+    investor: 'Financial Capital (₹50L–₹2 Cr, centered at ₹1 Cr Seed)',
     partner: 'UAE Clinic/Hospital Introductions, Regional Channel Ops & Co-Deployment',
   },
   {
@@ -879,7 +885,7 @@ export const INDICATIVE_INVESTOR_BENCHMARKS = [
   },
   {
     term: 'Indicative Seed Valuation Cap',
-    benchmark: '₹12 Cr – ₹18 Cr ($1.4M – $2.1M) for ₹50L Bridge (Indicative)',
+    benchmark: '₹12 Cr – ₹18 Cr ($1.4M – $2.1M) for ₹1 Cr Bridge (Indicative)',
     source: 'Carta Pre-Seed/Seed AI SaaS Benchmarks',
   },
   {
